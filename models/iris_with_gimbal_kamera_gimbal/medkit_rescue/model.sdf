@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="medkit_rescue">
+    <link name="medkit_link">
+      <inertial>
+        <mass>0.15</mass>
+        <inertia>
+          <ixx>0.0001</ixx> <iyy>0.0001</iyy> <izz>0.0001</izz>
+          <ixy>0</ixy> <ixz>0</ixz> <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      
+      <collision name="medkit_collision">
+        <geometry>
+          <box><size>0.1 0.1 0.05</size></box>
+        </geometry>
+      </collision>
+      
+      <visual name="medkit_visual">
+        <geometry>
+          <box><size>0.1 0.1 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.1 0.1 1</ambient>
+          <diffuse>0.8 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_model>iris_with_gimbal</parent_model>
+      <parent_link>base_link</parent_link>
+      
+      <child_model>__model__</child_model>
+      <child_link>medkit_link</child_link>
+      
+      <detach_topic>/drop_medkit</detach_topic>
+    </plugin>
+  </model>
+</sdf>

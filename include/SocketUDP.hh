@@ -20,6 +20,7 @@
 
 #include <fcntl.h>
 #include <unistd.h>
+#include <string>
 
 #ifdef _WIN32
 #include <winsock2.h>
@@ -44,6 +45,15 @@ public:
     /// \brief Destructor.
     ~SocketUDP();
 
+    /// \brief Not copyable: a copy would close the same descriptor twice.
+    SocketUDP(const SocketUDP &) = delete;
+    SocketUDP &operator=(const SocketUDP &) = delete;
+
+    /// \brief Was the socket created successfully?
+    ///
+    /// When it was not, every other method fails without touching it.
+    bool is_open() const;
+
     /// \brief Bind socket to address and port.
     bool bind(const char *address, uint16_t port);
 
@@ -61,7 +71,7 @@ public:
     ssize_t recv(void *pkt, size_t size, uint32_t timeout_ms);
 
     /// \brief Get last client address and port
-    void get_client_address(const char *&ip_addr, uint16_t &port);
+    void get_client_address(std::string &ip_addr, uint16_t &port);
 
 private:
     /// \brief File descriptor.

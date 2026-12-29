@@ -10,8 +10,8 @@ if(${ament_cmake_FOUND})
 endif()
 
 # --------------------------------------------------------------------------- #
-# Compile as C++14.
-set(CMAKE_CXX_STANDARD 14)
+# Compile as C++17.
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # --------------------------------------------------------------------------- #
@@ -42,7 +42,7 @@ elseif("$ENV{GZ_VERSION}" STREQUAL "ionic")
 
   gz_find_package(gz-rendering9 REQUIRED)
   set(GZ_RENDERING_VER ${gz-rendering9_VERSION_MAJOR})
-  
+
   gz_find_package(gz-sim9 REQUIRED)
   set(GZ_SIM_VER ${gz-sim9_VERSION_MAJOR})
 
@@ -57,7 +57,7 @@ elseif("$ENV{GZ_VERSION}" STREQUAL "jetty")
 
   gz_find_package(gz-rendering REQUIRED)
   set(GZ_RENDERING_VER "")
-  
+
   gz_find_package(gz-sim REQUIRED)
   set(GZ_SIM_VER "")
 
@@ -72,12 +72,12 @@ elseif("$ENV{GZ_VERSION}" STREQUAL "garden")
 
   gz_find_package(gz-rendering7 REQUIRED)
   set(GZ_RENDERING_VER ${gz-rendering7_VERSION_MAJOR})
-  
+
   gz_find_package(gz-sim7 REQUIRED)
   set(GZ_SIM_VER ${gz-sim7_VERSION_MAJOR})
 
   message(STATUS "Compiling against Gazebo Garden")
-else()  
+else()
   message(FATAL_ERROR "Unsupported GZ_VERSION: $ENV{GZ_VERSION}")
 endif()
 
@@ -118,6 +118,7 @@ target_link_libraries(ParachutePlugin PRIVATE
 add_library(CameraZoomPlugin
   SHARED
   src/CameraZoomPlugin.cc
+  src/Util.cc
 )
 target_include_directories(CameraZoomPlugin PRIVATE
   include
@@ -131,9 +132,12 @@ target_link_libraries(CameraZoomPlugin PRIVATE
 add_library(GstCameraPlugin
   SHARED
   src/GstCameraPlugin.cc
+  src/Util.cc
 )
 target_include_directories(GstCameraPlugin PRIVATE
   include
+)
+target_include_directories(GstCameraPlugin SYSTEM PRIVATE
   ${OpenCV_INCLUDE_DIRS}
   ${GST_INCLUDE_DIRS}
 )
@@ -142,6 +146,18 @@ target_link_libraries(GstCameraPlugin PRIVATE
   ${OpenCV_LIBS}
   ${GST_LINK_LIBRARIES}
 )
+
+# --------------------------------------------------------------------------- #
+# Compiler warnings.
+
+foreach(target ArduPilotPlugin ParachutePlugin CameraZoomPlugin GstCameraPlugin)
+  if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(${target} PRIVATE -Wall -Wextra)
+  endif()
+  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(${target} PRIVATE -Wuseless-cast)
+  endif()
+endforeach()
 
 # --------------------------------------------------------------------------- #
 # Install.

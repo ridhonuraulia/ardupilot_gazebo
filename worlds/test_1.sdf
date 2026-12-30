@@ -110,7 +110,7 @@
         </sensor>
       </link>
     </model>
-    
+
     <include>
       <uri>model://runway</uri>
       <pose degrees="true">-29 545 0 0 0 363</pose>
@@ -120,16 +120,16 @@
       <uri>model://hexacopter_krti</uri>
       <pose degrees="true">-32.0 -24.0 0.195 0 0 90</pose>
     </include>
- 
+
 ==================edit program =========
 
 <include>
     <uri>model://medkit</uri>
     <!-- Z diset sedikit di bawah base_link drone agar plugin bisa langsung mengikatnya -->
-    <pose>-32.0 -24.5 0.195 0 0 0</pose> 
+    <pose>-32.0 -24.5 0.195 0 0 0</pose>
   </include>
-  
-  
+
+
  <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- GATE 1  pos=(-22.0, 6.0)  rot=0.7854rad (45°)         -->
     <!-- PANJANG tiang = 3.0m  |  Lebar bukaan = 2.5m           -->
@@ -212,7 +212,7 @@
         </visual>
       </link>
     </model>
- 
+
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- GATE 2  pos=(-8.0, -3.0)  rot=0.0000rad (0°)         -->
     <!-- PANJANG tiang = 3.0m  | Lebar bukaan = 2.5m           -->
@@ -293,7 +293,7 @@
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
       </link>
     </model>
- 
+
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- GATE 3  pos=(5.0, 8.0)  rot=1.5708rad (90°)          -->
     <!-- PANJANG tiang = 3.0m  | Lebar bukaan = 2.5m           -->
@@ -323,7 +323,7 @@
           <pose>-1.05 0 1.0 0 0 0</pose>
           <geometry><box><size>0.1 3.0 2.0</size></box></geometry>
         </collision>
- 
+
         <!-- Dinding Kanan Lorong -->
         <visual name="wall_right">
           <pose>1.05 0 1.0 0 0 0</pose>
@@ -344,7 +344,7 @@
           <pose>1.05 0 1.0 0 0 0</pose>
           <geometry><box><size>0.1 3.0 2.0</size></box></geometry>
         </collision>
- 
+
         <!-- Atap Lorong -->
         <visual name="roof">
           <pose>0 0 2.05 0 0 0</pose>
@@ -367,7 +367,7 @@
         </collision>
       </link>
     </model>
- 
+
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- GATE 4  pos=(18.0, 5.0)  rot=0.5236rad (30°)          -->
     <!-- PANJANG tiang = 3.0m  | Lebar bukaan = 2.5m           -->
@@ -397,7 +397,7 @@
           <pose>-1.05 0 1.0 0 0 0</pose>
           <geometry><box><size>0.1 3.0 2.0</size></box></geometry>
         </collision>
- 
+
         <!-- Dinding Kanan Lorong -->
         <visual name="wall_right">
           <pose>1.05 0 1.0 0 0 0</pose>
@@ -418,7 +418,7 @@
           <pose>1.05 0 1.0 0 0 0</pose>
           <geometry><box><size>0.1 3.0 2.0</size></box></geometry>
         </collision>
- 
+
         <!-- Atap Lorong -->
         <visual name="roof">
           <pose>0 0 2.05 0 0 0</pose>
@@ -441,7 +441,7 @@
         </collision>
       </link>
     </model>
- 
+
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- GATE 5  pos=(30.0, -10.0)  rot=1.0472rad (60°)          -->
     <!-- PANJANG tiang = 3.0m  | Lebar bukaan = 2.5m           -->
@@ -471,7 +471,7 @@
           <pose>-1.05 0 1.0 0 0 0</pose>
           <geometry><box><size>0.1 3.0 2.0</size></box></geometry>
         </collision>
- 
+
         <!-- Dinding Kanan Lorong -->
         <visual name="wall_right">
           <pose>1.05 0 1.0 0 0 0</pose>
@@ -492,7 +492,7 @@
           <pose>1.05 0 1.0 0 0 0</pose>
           <geometry><box><size>0.1 3.0 2.0</size></box></geometry>
         </collision>
- 
+
         <!-- Atap Lorong -->
         <visual name="roof">
           <pose>0 0 2.05 0 0 0</pose>
@@ -532,12 +532,12 @@
       <pose>0 0 0.15 0 0 0</pose>
       <geometry><box><size>0.9 0.9 0.3</size></box></geometry>
     </collision>
-    
+
     <visual name="leg_fl"><pose> 0.35  0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_fr"><pose> 0.35 -0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_bl"><pose>-0.35  0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_br"><pose>-0.35 -0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
- 
+
     <visual name="aruco_marker">
       <pose>0 0 0.3015 0 0 0</pose>
       <geometry>
@@ -557,7 +557,7 @@
     </visual>
   </link>
 </model>
- 
+
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- WAYPOINT 2  ArUco ID=1 (4x4_50)                   -->
     <!-- pose=(6.0, -14.0, 0)                                       -->
@@ -568,12 +568,12 @@
   <link name="link">
     <visual name="platform"><pose>0 0 0.15 0 0 0</pose><geometry><box><size>0.9 0.9 0.3</size></box></geometry><material><ambient>0.9 0.6 0.0 1</ambient><diffuse>0.9 0.6 0.0 1</diffuse></material></visual>
     <collision name="col_base"><pose>0 0 0.15 0 0 0</pose><geometry><box><size>0.9 0.9 0.3</size></box></geometry></collision>
-    
+
     <visual name="leg_fl"><pose> 0.35  0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_fr"><pose> 0.35 -0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_bl"><pose>-0.35  0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_br"><pose>-0.35 -0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
- 
+
     <visual name="aruco_marker">
       <pose>0 0 0.3015 0 0 0</pose>
       <geometry><box><size>0.5 0.5 0.003</size></box></geometry>
@@ -600,12 +600,12 @@
   <link name="link">
     <visual name="platform"><pose>0 0 0.15 0 0 0</pose><geometry><box><size>0.9 0.9 0.3</size></box></geometry><material><ambient>0.9 0.6 0.0 1</ambient><diffuse>0.9 0.6 0.0 1</diffuse></material></visual>
     <collision name="col_base"><pose>0 0 0.15 0 0 0</pose><geometry><box><size>0.9 0.9 0.3</size></box></geometry></collision>
-    
+
     <visual name="leg_fl"><pose> 0.35  0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_fr"><pose> 0.35 -0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_bl"><pose>-0.35  0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_br"><pose>-0.35 -0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
- 
+
     <visual name="aruco_marker">
       <pose>0 0 0.3015 0 0 0</pose>
       <geometry><box><size>0.5 0.5 0.003</size></box></geometry>
@@ -632,12 +632,12 @@
   <link name="link">
     <visual name="platform"><pose>0 0 0.15 0 0 0</pose><geometry><box><size>0.9 0.9 0.3</size></box></geometry><material><ambient>0.9 0.6 0.0 1</ambient><diffuse>0.9 0.6 0.0 1</diffuse></material></visual>
     <collision name="col_base"><pose>0 0 0.15 0 0 0</pose><geometry><box><size>0.9 0.9 0.3</size></box></geometry></collision>
-    
+
     <visual name="leg_fl"><pose> 0.35  0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_fr"><pose> 0.35 -0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_bl"><pose>-0.35  0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
     <visual name="leg_br"><pose>-0.35 -0.35 0.07 0 0 0</pose><geometry><box><size>0.1 0.1 0.14</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
- 
+
     <visual name="aruco_marker">
       <pose>0 0 0.3015 0 0 0</pose>
       <geometry><box><size>0.5 0.5 0.003</size></box></geometry>
@@ -654,7 +654,7 @@
     </visual>
   </link>
 </model>
- 
+
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- DASHED LINE WP3→WP4  dari (-18.0,-8.0) ke (-15.0,2.0)      -->
     <!-- Panjang: 10.44m  Sudut: 73.30°             -->
@@ -756,7 +756,7 @@
         </visual>
       </link>
     </model>
- 
+
     <!-- START ZONE  pose=(-32, -24, 0) -->
     <model name="start_zone">
       <static>true</static>
@@ -770,7 +770,7 @@
         <visual name="border_w"><pose>-1.9 0 0.025 0 0 0</pose><geometry><box><size>0.1 4.0 0.01</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
       </link>
     </model>
- 
+
     <!-- LANDING PAD  pose=(-32, 36, 0) — ukuran 2x lipat, naik di atas pedestal 1m -->
     <model name="landing_pad">
       <static>true</static>
@@ -792,55 +792,55 @@
         <visual name="brd_w"><pose>-2.8 0 1.025 0 0 0</pose><geometry><box><size>0.2 6.0 0.005</size></box></geometry><material><ambient>1 1 0 1</ambient><diffuse>1 1 0 1</diffuse></material></visual>
       </link>
     </model>
-    
-    
+
+
     <!-- MEDKIT DROP ZONE -->
 <model name="medkit_drop_zone">
       <static>true</static>
       <pose>-20.0 -14.0 0 0 0 1.5708</pose>
       <link name="link">
-        
+
         <visual name="platform_medkit">
           <pose>0 0 0.2125 0 0 0</pose>
           <geometry><box><size>0.62 0.415 0.145</size></box></geometry>
           <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>0.8 0.1 0.1 1</diffuse></material>
         </visual>
-        
+
         <collision name="col_platform_medkit">
           <pose>0 0 0.2125 0 0 0</pose>
           <geometry><box><size>0.62 0.415 0.145</size></box></geometry>
         </collision>
- 
+
         <visual name="leg_fl">
           <pose> 0.25  0.15 0.07 0 0 0</pose>
           <geometry><box><size>0.1 0.1 0.14</size></box></geometry>
           <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
         </visual>
-        
+
         <visual name="leg_fr">
           <pose> 0.25 -0.15 0.07 0 0 0</pose>
           <geometry><box><size>0.1 0.1 0.14</size></box></geometry>
           <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
         </visual>
-        
+
         <visual name="leg_bl">
           <pose>-0.25  0.15 0.07 0 0 0</pose>
           <geometry><box><size>0.1 0.1 0.14</size></box></geometry>
           <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
         </visual>
-        
+
         <visual name="leg_br">
           <pose>-0.25 -0.15 0.07 0 0 0</pose>
           <geometry><box><size>0.1 0.1 0.14</size></box></geometry>
           <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
         </visual>
-        
-       
 
-        
+
+
+
       </link>
     </model>
-    
+
 
 =============== edit program===============
   </world>

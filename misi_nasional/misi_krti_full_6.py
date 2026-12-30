@@ -282,20 +282,20 @@ def ubah_altitude_closed_loop(conn, telem, target_alt_baru):
     t0 = time.time()
     while True:
         alt_now = telem.snapshot()['rel_alt']
-        
+
         # Evaluasi nilai absolut mengamankan logika pergerakan untuk turun
         if abs(alt_now - target_alt_baru) <= TOLERANSI_ALT:
             kirim_kecepatan_body(conn, 0, 0, 0)
             break
-        
+
         # vz_hold_altitude secara otomatis mengalkulasi vektor z (naik/turun)
         kirim_gerak_hold_alt(conn, telem, 0, 0, target_alt_baru)
-        
+
         if time.time() - t0 > 15.0:
             print("[MISI] PERINGATAN: timeout ubah ketinggian, lanjut tetap.")
             break
         time.sleep(LOOP_DT)
-    
+
     print(f"[MISI] Ketinggian tercapai, alt={telem.snapshot()['rel_alt']:.2f} m")
     return target_alt_baru
 
@@ -430,50 +430,50 @@ def line_follower_hingga_aruco(conn, telem, kamera_depan, kamera_bawah, target_a
     def hitung_koreksi_line_follower(frame_bawah):
         # 1. Konversi ke HSV untuk kebal bayangan (fokus pada Value/kecerahan rendah)
         hsv = cv2.cvtColor(frame_bawah, cv2.COLOR_BGR2HSV)
-        
-        # TANTANGAN: Anda HARUS mencari nilai threshold yang tepat. 
+
+        # TANTANGAN: Anda HARUS mencari nilai threshold yang tepat.
         # Bayangan mungkin punya Value=80, garis hitam murni mungkin Value=20.
         # Jangan sampai rentang ini terlalu lebar sehingga bayangan ikut terdeteksi.
         lower_black = np.array([0, 0, 0])
         upper_black = np.array([180, 255, 50]) # V=50 cukup gelap
-        
+
         mask = cv2.inRange(hsv, lower_black, upper_black)
-        
+
         # 2. Manipulasi Morfologi: Menjahit garis putus-putus
         # Menggunakan kernel memanjang vertikal agar segmen-segmen terhubung
-        kernel = np.ones((25, 5), np.uint8) 
+        kernel = np.ones((25, 5), np.uint8)
         mask_dilated = cv2.dilate(mask, kernel, iterations=1)
-        
+
         # 3. Hitung momen spasial dari KESELURUHAN area mask (bukan kontur)
         M = cv2.moments(mask_dilated)
-        
+
         vx_default = 0.3 # Kecepatan maju konstan (m/s)
         vy_default = 0.0 # Kecepatan lateral/koreksi (m/s)
-        
+
         # Jika ada cukup piksel garis yang terdeteksi
-        if M["m00"] > 1000: 
+        if M["m00"] > 1000:
             cx = int(M["m10"] / M["m00"])
             lebar = frame_bawah.shape[1]
-            
+
             # Hitung error relatif dari tengah gambar (nilai -1.0 hingga 1.0)
             error_x = (cx - lebar / 2.0) / (lebar / 2.0)
-            
+
             # Gain proporsional. Semakin tinggi, semakin agresif drone bergeser (awas osilasi!)
-            kp_line = 0.45 
+            kp_line = 0.45
             vy_default = float(error_x * kp_line)
         else:
             # KONDISI KRITIS: Drone berada di gap/celah garis putus-putus atau kehilangan garis
             # Drone diinstruksikan untuk tetap maju buta (hold previous state)
             vx_default = 0.3
-            vy_default = 0.0 
-            
+            vy_default = 0.0
+
         return vx_default, vy_default
 
     waktu_mulai = time.time()
 
     while True:
         frame_bawah = kamera_bawah.ambil_frame()
-        
+
         if frame_bawah is not None:
             # Waktu buta ArUco (bypass CP3)
             if (time.time() - waktu_mulai) > waktu_buta_detik:
@@ -481,7 +481,7 @@ def line_follower_hingga_aruco(conn, telem, kamera_depan, kamera_bawah, target_a
                 if hasil_aruco.terdeteksi:
                     print(f"[MISI] Line follower selesai, menemukan CP4: {hasil_aruco.keterangan}")
                     break
-            
+
             vx, vy_line = hitung_koreksi_line_follower(frame_bawah)
         else:
             vx, vy_line = 0.0, 0.0
@@ -489,7 +489,7 @@ def line_follower_hingga_aruco(conn, telem, kamera_depan, kamera_bawah, target_a
         # Pertahankan juga logika penghindaran rintangan/terowongan kuning di depan jika ada
         vy_terowongan = cek_terowongan_dan_koreksi(kamera_depan)
         vy_total = float(max(-KECEPATAN_KOREKSI_MAX, min(KECEPATAN_KOREKSI_MAX, vy_line + vy_terowongan)))
-        
+
         kirim_gerak_hold_alt(conn, telem, vx, vy_total, target_alt)
         time.sleep(LOOP_DT)
 

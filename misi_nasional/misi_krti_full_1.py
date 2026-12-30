@@ -27,22 +27,22 @@ from deteksi_biru import deteksi_kotak_biru
 from web_server import MonitorState, start_web_server
 
 # ==================== KONFIGURASI UMUM ====================
-MAVLINK_CONNECTION = 'udp:127.0.0.1:14550'   
+MAVLINK_CONNECTION = 'udp:127.0.0.1:14550'
 
-TARGET_ALTITUDE = 1.0        
-NAIK_TAMBAHAN_SEBELUM_LINE = 0.5   
+TARGET_ALTITUDE = 1.0
+NAIK_TAMBAHAN_SEBELUM_LINE = 0.5
 
-MAJU_1_JARAK = 9.0           
-MAJU_2_JARAK = 5.4        
-MAJU_3_JARAK = 30.0           
-YAW_BELOK_DERAJAT = 90.0     
+MAJU_1_JARAK = 9.0
+MAJU_2_JARAK = 5.4
+MAJU_3_JARAK = 30.0
+YAW_BELOK_DERAJAT = 90.0
 
-KECEPATAN_MAJU = 1.0         
-YAW_RATE_DEG_S = 25.0        
+KECEPATAN_MAJU = 1.0
+YAW_RATE_DEG_S = 25.0
 
 # --- Altitude hold closed-loop ---
-ALT_KP = 0.6                 
-ALT_VZ_MAX = 0.4             
+ALT_KP = 0.6
+ALT_VZ_MAX = 0.4
 
 # --- Topik kamera & LiDAR ROS 2 ---
 TOPIC_KAMERA_DEPAN = '/camera/front/image'
@@ -382,7 +382,7 @@ def reposisi_tengah_aruco_dan_utara(conn, telem, kamera_bawah, target_alt):
 
 def cari_biru_dari_bawah_lalu_landing(conn, telem, kamera_bawah, target_alt):
     print(f"[MISI] Mencari kotak biru murni dengan kamera bawah di alt={target_alt:.1f}m...")
-    
+
     # 1. Cek langsung di posisi saat ini (kalau jarak 30m akurat)
     if _hover_cek_biru_bawah(conn, telem, kamera_bawah, target_alt, timeout=4.0):
         centering_dan_landing_dari_bawah(conn, telem, kamera_bawah, target_alt)
@@ -390,9 +390,9 @@ def cari_biru_dari_bawah_lalu_landing(conn, telem, kamera_bawah, target_alt):
 
     print("[MISI] Target meleset dari estimasi jarak. Memulai pola grid search melebar...")
     # Pola gerak: Depan, Kanan, Belakang, Kiri (relatif terhadap body drone)
-    arah_gerak = [(1, 0), (0, 1), (-1, 0), (0, -1)]  
+    arah_gerak = [(1, 0), (0, 1), (-1, 0), (0, -1)]
     panjang_langkah = 2.0  # Bergerak 2 meter per step di ketinggian 8m
-    
+
     for putaran in range(1, 4):
         for dx, dy in arah_gerak:
             for _ in range(putaran):
@@ -426,7 +426,7 @@ def _gerak_lurus_singkat(conn, telem, vx, vy, jarak_m, target_alt):
         time.sleep(LOOP_DT)
     kirim_kecepatan_body(conn, 0, 0, 0)
     time.sleep(0.3)
-    
+
 
 
 # ==================== DAFTAR TAHAP MISI ====================
@@ -483,7 +483,7 @@ def main():
 
         monitor.set_tahap("Takeoff 1m")
         takeoff_closed_loop(conn, telem, TARGET_ALTITUDE)
-        alt_target = TARGET_ALTITUDE   
+        alt_target = TARGET_ALTITUDE
 
         monitor.set_tahap("CP1: Cari ArUco")
         hover_cari_aruco(conn, telem, kamera_bawah, "CP1", alt_target)

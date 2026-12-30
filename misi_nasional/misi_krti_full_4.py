@@ -293,20 +293,20 @@ def ubah_altitude_closed_loop(conn, telem, target_alt_baru):
     t0 = time.time()
     while True:
         alt_now = telem.snapshot()['rel_alt']
-        
+
         # Evaluasi nilai absolut mengamankan logika pergerakan untuk turun
         if abs(alt_now - target_alt_baru) <= TOLERANSI_ALT:
             kirim_kecepatan_body(conn, 0, 0, 0)
             break
-        
+
         # vz_hold_altitude secara otomatis mengalkulasi vektor z (naik/turun)
         kirim_gerak_hold_alt(conn, telem, 0, 0, target_alt_baru)
-        
+
         if time.time() - t0 > 15.0:
             print("[MISI] PERINGATAN: timeout ubah ketinggian, lanjut tetap.")
             break
         time.sleep(LOOP_DT)
-    
+
     print(f"[MISI] Ketinggian tercapai, alt={telem.snapshot()['rel_alt']:.2f} m")
     return target_alt_baru
 

@@ -8,7 +8,7 @@
     <include>
       <uri>model://gimbal_small_3d</uri>
       <name>gimbal</name>
-      <pose degrees="true">0 -0.01 -0.124923 90 0 90</pose>    
+      <pose degrees="true">0 -0.01 -0.124923 90 0 90</pose>
     </include>
 
     <joint name="gimbal_joint" type="revolute">
@@ -192,8 +192,8 @@
       <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
       <lock_step>1</lock_step>
       <no_time_sync>1</no_time_sync>
-      
-      
+
+
 
       <!-- Frame conventions
         Require by ArduPilot: change model and gazebo from XYZ to XY-Z coordinates
@@ -349,7 +349,7 @@
 
 
 <link name="front_camera_link">
-      <pose>0.15 0 0.05 0 0 0</pose> 
+      <pose>0.15 0 0.05 0 0 0</pose>
       <inertial>
         <mass>0.05</mass>
         <inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz></inertia>
@@ -374,11 +374,11 @@
 
     <joint name="front_camera_joint" type="fixed">
       <child>front_camera_link</child>
-      <parent>iris_with_standoffs::base_link</parent> 
+      <parent>iris_with_standoffs::base_link</parent>
     </joint>
 
     <link name="bottom_camera_link">
-      <pose>0 0 -0.12 0 1.5708 0</pose> 
+      <pose>0 0 -0.12 0 1.5708 0</pose>
       <inertial>
         <mass>0.05</mass>
         <inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz></inertia>
@@ -403,21 +403,21 @@
 
     <joint name="bottom_camera_joint" type="fixed">
       <child>bottom_camera_link</child>
-      <parent>iris_with_standoffs::base_link</parent> 
+      <parent>iris_with_standoffs::base_link</parent>
     </joint>
 
 <link name="lidar_2d_link">
-      <pose>0 0 0.1 0 0 0</pose> 
+      <pose>0 0 0.1 0 0 0</pose>
       <inertial>
         <mass>0.1</mass>
         <inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz></inertia>
       </inertial>
 <sensor name="lidar_2d_sensor" type="gpu_lidar">
         <pose>0 0 0 0 0 0</pose>
-        <visualize>false</visualize> 
+        <visualize>false</visualize>
         <update_rate>10</update_rate>
         <topic>/lidar/scan</topic>
-        
+
         <gz_frame_id>lidar_2d_link</gz_frame_id>
         <frame_id>lidar_2d_link</frame_id>
         <ray>
@@ -440,7 +440,7 @@
 
     <joint name="lidar_2d_joint" type="fixed">
       <child>lidar_2d_link</child>
-      <parent>iris_with_standoffs::base_link</parent> 
+      <parent>iris_with_standoffs::base_link</parent>
     </joint>
 
 
@@ -544,9 +544,9 @@
 </joint>
 
 
-    
-    
-    
+
+
+
 
     =================editan program========================================
   </model>

@@ -5,7 +5,7 @@ MISI KRTI LENGKAP  (revisi: Maju 30m, Naik 7m, Kamera Bawah Murni)
 =====================================================================================
 CATATAN LOGIKA:
 Fase akhir mengandalkan translasi buta (dead reckoning) sejauh 30 meter.
-Kamera depan dinonaktifkan sepenuhnya pada fase pendaratan biru untuk mencegah 
+Kamera depan dinonaktifkan sepenuhnya pada fase pendaratan biru untuk mencegah
 noise/false positive dari jarak jauh. Jika setelah 30m target tidak tepat berada
 di bawah, algoritma grid-search lateral (X, Y) akan dieksekusi tanpa memutar yaw.
 =====================================================================================
@@ -33,21 +33,21 @@ from deteksi_biru import deteksi_kotak_biru
 from web_server import MonitorState, start_web_server
 
 # ==================== KONFIGURASI UMUM ====================
-MAVLINK_CONNECTION = 'udp:127.0.0.1:14550'   
+MAVLINK_CONNECTION = 'udp:127.0.0.1:14550'
 
-TARGET_ALTITUDE = 1.0        
-NAIK_TAMBAHAN_SEBELUM_LINE = 0.5   
+TARGET_ALTITUDE = 1.0
+NAIK_TAMBAHAN_SEBELUM_LINE = 0.5
 
-MAJU_1_JARAK = 9.2           
-MAJU_2_JARAK = 5.4        
-YAW_BELOK_DERAJAT = 90.0     
+MAJU_1_JARAK = 9.2
+MAJU_2_JARAK = 5.4
+YAW_BELOK_DERAJAT = 90.0
 
-KECEPATAN_MAJU = 1.0         
-YAW_RATE_DEG_S = 25.0        
+KECEPATAN_MAJU = 1.0
+YAW_RATE_DEG_S = 25.0
 
 # --- Altitude hold closed-loop ---
-ALT_KP = 0.6                 
-ALT_VZ_MAX = 0.4             
+ALT_KP = 0.6
+ALT_VZ_MAX = 0.4
 
 # --- Topik kamera & LiDAR ROS 2 ---
 TOPIC_KAMERA_DEPAN = '/camera/front/image'
@@ -391,19 +391,19 @@ def _gerak_lurus_singkat(conn, telem, vx, vy, jarak_m, target_alt):
 def centering_dan_landing_dari_bawah(conn, telem, kamera_bawah, target_alt):
     print(f"[MISI] Centering presisi (Kamera Bawah, alt={target_alt:.2f}) sebelum landing...")
     t0 = time.time()
-    
+
     while True:
         frame = kamera_bawah.ambil_frame()
         if frame is None:
             kirim_gerak_hold_alt(conn, telem, 0, 0, target_alt)
             time.sleep(LOOP_DT)
             continue
-            
+
         hasil = deteksi_kotak_biru(frame)
-        
+
         if not hasil.terdeteksi:
             kirim_gerak_hold_alt(conn, telem, 0, 0, target_alt)
-            if time.time() - t0 > 15.0: 
+            if time.time() - t0 > 15.0:
                 print("[MISI] Target biru hilang dari pandangan bawah. Memaksa landing di posisi ini.")
                 break
             time.sleep(LOOP_DT)
@@ -411,36 +411,36 @@ def centering_dan_landing_dari_bawah(conn, telem, kamera_bawah, target_alt):
 
         offset_x = hasil.info["offset_x_normalized"]
         offset_y = hasil.info["offset_y_normalized"]
-        
+
         if abs(offset_x) <= TOLERANSI_OFFSET_CENTER and abs(offset_y) <= TOLERANSI_OFFSET_CENTER:
             print("[MISI] Drone presisi di atas target. Mengeksekusi Landing.")
             break
 
         vy = float(max(-KECEPATAN_KOREKSI_MAX, min(KECEPATAN_KOREKSI_MAX, offset_x * KP_LATERAL_TARGET)))
         vx = float(max(-KECEPATAN_KOREKSI_MAX, min(KECEPATAN_KOREKSI_MAX, -offset_y * KP_LATERAL_TARGET)))
-        
+
         kirim_gerak_hold_alt(conn, telem, vx, vy, target_alt)
-        
-        if time.time() - t0 > 25.0: 
+
+        if time.time() - t0 > 25.0:
             print("[MISI] Timeout centering bawah, mendarat di posisi terakhir.")
             break
-            
+
         time.sleep(LOOP_DT)
-        
+
     landing_closed_loop(conn, telem)
 
 def cari_biru_dari_bawah_lalu_landing(conn, telem, kamera_bawah, target_alt):
     print(f"[MISI] Mencari kotak biru (MURNI KAMERA BAWAH) di alt={target_alt:.1f}m...")
-    
+
     if _hover_cek_biru_bawah(conn, telem, kamera_bawah, target_alt, timeout=4.0):
         print("[MISI] Kotak biru langsung terdeteksi di bawah!")
         centering_dan_landing_dari_bawah(conn, telem, kamera_bawah, target_alt)
         return
 
     print("[MISI] Biru tidak ada di bawah. Memulai manuver pencarian grid (tanpa rotasi yaw)...")
-    arah_gerak = [(1, 0), (0, 1), (-1, 0), (0, -1)]  
-    panjang_langkah = 2.0  
-    
+    arah_gerak = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+    panjang_langkah = 2.0
+
     for putaran in range(1, 4):
         for dx, dy in arah_gerak:
             for _ in range(putaran):
@@ -508,7 +508,7 @@ def main():
 
         monitor.set_tahap("Takeoff 1m")
         takeoff_closed_loop(conn, telem, TARGET_ALTITUDE)
-        alt_target = TARGET_ALTITUDE   
+        alt_target = TARGET_ALTITUDE
 
         monitor.set_tahap("CP1: Cari ArUco")
         hover_cari_aruco(conn, telem, kamera_bawah, "CP1", alt_target)
@@ -541,7 +541,7 @@ def main():
         reposisi_tengah_aruco_dan_utara(conn, telem, kamera_bawah, alt_target)
 
         # ---------------- FASE AKHIR PENDARATAN BIRU ----------------
-        
+
         monitor.set_tahap("Maju 30m")
         maju_closed_loop_dengan_koreksi(conn, telem, kamera_depan, kamera_bawah, 30.0, alt_target, cek_merah=False)
 

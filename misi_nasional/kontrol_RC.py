@@ -77,7 +77,7 @@ try:
         # LOGIKA SAKELAR CH5 (FLIGHT MODE)
         # ==========================================
         target_mode = None
-        
+
         if ch5_pwm <= 1150:
             target_mode = 'GUIDED'  # Catatan: Akan ke CIRCLE jika tidak ada perintah waypoint/lokasi
         elif 1350 <= ch5_pwm <= 1650:
@@ -93,7 +93,7 @@ try:
         # LOGIKA SAKELAR CH6 (ARM / DISARM)
         # ==========================================
         target_arm = None
-        
+
         if ch6_pwm <= 1150:
             target_arm = False  # DISARM
         elif ch6_pwm >= 1850:

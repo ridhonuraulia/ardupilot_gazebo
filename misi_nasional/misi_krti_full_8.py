@@ -22,7 +22,7 @@ Takeoff 1m
   -> Maju 30m
   -> Naik ke ketinggian 7m
   -> Berputar 90 derajat ke kiri
-  -> Maju 16m (jika mendeteksi warna biru, drone ditengahkan lalu landing 
+  -> Maju 16m (jika mendeteksi warna biru, drone ditengahkan lalu landing
      di kotak biru menggunakan kamera bawah)
 =====================================================================================
 """
@@ -59,7 +59,7 @@ MAJU_1_JARAK = 9.2           # meter
 MAJU_2_JARAK = 5.4           # meter
 MAJU_30M_JARAK = 30.0        # meter
 MAJU_16M_JARAK = 16.0        # meter
-YAW_BELOK_DERAJAT = 90.0     # belok KIRI 
+YAW_BELOK_DERAJAT = 90.0     # belok KIRI
 
 KECEPATAN_MAJU = 1.0         # m/s
 YAW_RATE_DEG_S = 25.0        # derajat/detik saat berputar
@@ -197,7 +197,7 @@ def kirim_kecepatan_body(conn, vx, vy, vz):
 
 def vz_hold_altitude(telem, target_alt):
     error = target_alt - telem.snapshot()['rel_alt']
-    vz = -ALT_KP * error   
+    vz = -ALT_KP * error
     return float(max(-ALT_VZ_MAX, min(ALT_VZ_MAX, vz)))
 
 
@@ -402,23 +402,23 @@ def line_follower_hingga_aruco(conn, telem, kamera_depan, kamera_bawah, target_a
         lower_black = np.array([0, 0, 0])
         upper_black = np.array([180, 255, 50])
         mask = cv2.inRange(hsv, lower_black, upper_black)
-        kernel = np.ones((25, 5), np.uint8) 
+        kernel = np.ones((25, 5), np.uint8)
         mask_dilated = cv2.dilate(mask, kernel, iterations=1)
         M = cv2.moments(mask_dilated)
-        
-        vx_default = 0.3 
-        vy_default = 0.0 
-        
-        if M["m00"] > 1000: 
+
+        vx_default = 0.3
+        vy_default = 0.0
+
+        if M["m00"] > 1000:
             cx = int(M["m10"] / M["m00"])
             lebar = frame_bawah.shape[1]
             error_x = (cx - lebar / 2.0) / (lebar / 2.0)
-            kp_line = 0.45 
+            kp_line = 0.45
             vy_default = float(error_x * kp_line)
         else:
             vx_default = 0.3
-            vy_default = 0.0 
-            
+            vy_default = 0.0
+
         return vx_default, vy_default
 
     waktu_mulai = time.time()
@@ -437,7 +437,7 @@ def line_follower_hingga_aruco(conn, telem, kamera_depan, kamera_bawah, target_a
 
         vy_terowongan = cek_terowongan_dan_koreksi(kamera_depan)
         vy_total = float(max(-KECEPATAN_KOREKSI_MAX, min(KECEPATAN_KOREKSI_MAX, vy_line + vy_terowongan)))
-        
+
         kirim_gerak_hold_alt(conn, telem, vx, vy_total, target_alt)
         time.sleep(LOOP_DT)
 
@@ -652,7 +652,7 @@ def main():
         # 1. Takeoff 1m
         monitor.set_tahap("Takeoff 1m")
         takeoff_closed_loop(conn, telem, TARGET_ALTITUDE)
-        alt_target = TARGET_ALTITUDE   
+        alt_target = TARGET_ALTITUDE
 
         # 2. Cari ArUco CP1
         monitor.set_tahap("CP1: Cari ArUco")

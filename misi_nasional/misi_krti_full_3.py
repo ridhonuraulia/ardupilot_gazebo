@@ -27,21 +27,21 @@ from deteksi_biru import deteksi_kotak_biru
 from web_server import MonitorState, start_web_server
 
 # ==================== KONFIGURASI UMUM ====================
-MAVLINK_CONNECTION = 'udp:127.0.0.1:14550'   
+MAVLINK_CONNECTION = 'udp:127.0.0.1:14550'
 
-TARGET_ALTITUDE = 1.0        
-NAIK_TAMBAHAN_SEBELUM_LINE = 1.0   
+TARGET_ALTITUDE = 1.0
+NAIK_TAMBAHAN_SEBELUM_LINE = 1.0
 
-MAJU_1_JARAK = 9.2           
-MAJU_2_JARAK = 5.4        
-YAW_BELOK_DERAJAT = 90.0     
+MAJU_1_JARAK = 9.2
+MAJU_2_JARAK = 5.4
+YAW_BELOK_DERAJAT = 90.0
 
-KECEPATAN_MAJU = 1.0         
-YAW_RATE_DEG_S = 25.0        
+KECEPATAN_MAJU = 1.0
+YAW_RATE_DEG_S = 25.0
 
 # --- Altitude hold closed-loop ---
-ALT_KP = 0.6                 
-ALT_VZ_MAX = 0.4             
+ALT_KP = 0.6
+ALT_VZ_MAX = 0.4
 
 # --- Topik kamera & LiDAR ROS 2 ---
 TOPIC_KAMERA_DEPAN = '/camera/front/image'
@@ -306,76 +306,76 @@ def maju_closed_loop_dengan_koreksi(conn, telem, kamera_depan, kamera_bawah, jar
 
 def line_follower_hingga_aruco(conn, telem, kamera_depan, kamera_bawah, target_alt, waktu_buta_detik=4.0):
     print(f"[MISI] Mulai line follower cerdas (Dual ROI). Target alt={target_alt:.2f}m...")
-    
+
     def hitung_vektor_garis(frame_bawah):
         tinggi, lebar = frame_bawah.shape[:2]
         hsv = cv2.cvtColor(frame_bawah, cv2.COLOR_BGR2HSV)
-        
+
         # Ekstraksi warna hitam
         mask = cv2.inRange(hsv, np.array([0, 0, 0]), np.array([180, 255, 50]))
         mask_dilated = cv2.dilate(mask, np.ones((15, 15), np.uint8), iterations=1)
-        
+
         # 1. ROI Bawah (Masa Kini): Posisi garis tepat di bawah drone
         batas_bawah_y1 = int(tinggi * 0.6)
         batas_bawah_y2 = int(tinggi * 0.9)
         roi_bawah = mask_dilated[batas_bawah_y1:batas_bawah_y2, 0:lebar]
-        
+
         # 2. ROI Atas (Masa Depan): Posisi garis di kejauhan depan
         batas_atas_y1 = int(tinggi * 0.2)
         batas_atas_y2 = int(tinggi * 0.5)
         roi_atas = mask_dilated[batas_atas_y1:batas_atas_y2, 0:lebar]
-        
+
         M_bawah = cv2.moments(roi_bawah)
         M_atas = cv2.moments(roi_atas)
-        
+
         cx_bawah = lebar / 2.0
         cx_atas = lebar / 2.0
         bawah_valid = False
         atas_valid = False
-        
+
         if M_bawah["m00"] > 500:
             cx_bawah = int(M_bawah["m10"] / M_bawah["m00"])
             bawah_valid = True
-            
+
         if M_atas["m00"] > 500:
             cx_atas = int(M_atas["m10"] / M_atas["m00"])
             atas_valid = True
-            
+
         vx_out = 0.3  # Kecepatan dasar default
         vy_out = 0.0
-        
+
         if bawah_valid and atas_valid:
             # Error Posisi (Proportional) -> Seberapa jauh garis dari tengah kamera
             error_posisi = (cx_bawah - lebar / 2.0) / (lebar / 2.0)
-            
+
             # Error Arah (Derivative) -> Seberapa melenceng garis depan terhadap garis bawah
             error_arah = (cx_atas - cx_bawah) / (lebar / 2.0)
-            
+
             # Gain Tuning (Sesuaikan di lapangan jika drone terlalu agresif/lembek)
-            kp = 0.5  # Reaksi pergeseran 
+            kp = 0.5  # Reaksi pergeseran
             kd = 0.7  # Reaksi antisipasi tikungan
-            
+
             vy_out = float((error_posisi * kp) + (error_arah * kd))
-            
+
             # Pengereman otomatis: Semakin tajam tikungan, semakin lambat maju
             vx_out = max(0.15, 0.3 * (1.0 - abs(error_arah)))
-            
+
         elif bawah_valid:
             # Fallback: Hanya kelihatan di bawah (Mendekati ujung garis)
             error_posisi = (cx_bawah - lebar / 2.0) / (lebar / 2.0)
             vy_out = float(error_posisi * 0.4)
-            
+
         elif atas_valid:
             # Fallback: Garis terputus di bawah, tapi terlihat di depan (Gap/lubang di trek)
             error_posisi = (cx_atas - lebar / 2.0) / (lebar / 2.0)
             vy_out = float(error_posisi * 0.4)
             vx_out = 0.4  # Dipercepat sedikit untuk melompati gap
-            
+
         else:
             # Kehilangan garis total
             vx_out = 0.0
             vy_out = 0.0
-            
+
         return vx_out, vy_out
 
     waktu_mulai = time.time()
@@ -383,20 +383,20 @@ def line_follower_hingga_aruco(conn, telem, kamera_depan, kamera_bawah, target_a
         frame_bawah = kamera_bawah.ambil_frame()
         if frame_bawah is not None:
             # Bypass CP3 dan mencari ArUco akhir (CP4)
-            if (time.time() - waktu_mulai) > waktu_buta_detik and deteksi_aruco(frame_bawah).terdeteksi: 
+            if (time.time() - waktu_mulai) > waktu_buta_detik and deteksi_aruco(frame_bawah).terdeteksi:
                 print("[MISI] Line follower selesai, menemukan CP4 (ArUco).")
                 break
-            
+
             vx, vy_line = hitung_vektor_garis(frame_bawah)
         else:
             vx, vy_line = 0.0, 0.0
 
         # Menggabungkan respon line follower dengan obstacle avoidance (terowongan)
         vy_total = float(max(-KECEPATAN_KOREKSI_MAX, min(KECEPATAN_KOREKSI_MAX, vy_line + cek_terowongan_dan_koreksi(kamera_depan))))
-        
+
         kirim_gerak_hold_alt(conn, telem, vx, vy_total, target_alt)
         time.sleep(LOOP_DT)
-        
+
     kirim_kecepatan_body(conn, 0, 0, 0)
     time.sleep(0.5)
 
@@ -437,9 +437,9 @@ def maju_cari_biru_bawah(conn, telem, kamera_bawah, jarak_target, target_alt):
     print(f"[MISI] Maju {jarak_target}m sambil menatap bawah mencari kotak biru...")
     start = telem.snapshot()
     x0, y0 = start['local_x'], start['local_y']
-    
+
     # Kecepatan direndahkan sedikit (0.6 m/s) agar tidak overshoot saat kotak terdeteksi
-    vx_cari = 0.6 
+    vx_cari = 0.6
 
     while True:
         # Cek Kamera Bawah Prioritas Pertama
@@ -453,13 +453,13 @@ def maju_cari_biru_bawah(conn, telem, kamera_bawah, jarak_target, target_alt):
 
         # Terus Maju
         kirim_gerak_hold_alt(conn, telem, vx_cari, 0, target_alt)
-        
+
         # Cek Batas Jarak
         pos = telem.snapshot()
         if math.hypot(pos['local_x'] - x0, pos['local_y'] - y0) >= jarak_target - TOLERANSI_JARAK:
             break
         time.sleep(LOOP_DT)
-        
+
     kirim_kecepatan_body(conn, 0, 0, 0)
     time.sleep(0.5)
     return False
@@ -467,19 +467,19 @@ def maju_cari_biru_bawah(conn, telem, kamera_bawah, jarak_target, target_alt):
 def centering_dan_landing_dari_bawah(conn, telem, kamera_bawah, target_alt):
     print(f"[MISI] Centering presisi (Kamera Bawah, alt={target_alt:.2f}) sebelum landing...")
     t0 = time.time()
-    
+
     while True:
         frame = kamera_bawah.ambil_frame()
         if frame is None:
             kirim_gerak_hold_alt(conn, telem, 0, 0, target_alt)
             time.sleep(LOOP_DT)
             continue
-            
+
         hasil = deteksi_kotak_biru(frame)
-        
+
         if not hasil.terdeteksi:
             kirim_gerak_hold_alt(conn, telem, 0, 0, target_alt)
-            if time.time() - t0 > 15.0: 
+            if time.time() - t0 > 15.0:
                 print("[MISI] Target biru hilang dari pandangan bawah. Memaksa landing di posisi ini.")
                 break
             time.sleep(LOOP_DT)
@@ -487,22 +487,22 @@ def centering_dan_landing_dari_bawah(conn, telem, kamera_bawah, target_alt):
 
         offset_x = hasil.info["offset_x_normalized"]
         offset_y = hasil.info["offset_y_normalized"]
-        
+
         if abs(offset_x) <= TOLERANSI_OFFSET_CENTER and abs(offset_y) <= TOLERANSI_OFFSET_CENTER:
             print("[MISI] Drone presisi di atas target. Mengeksekusi Landing.")
             break
 
         vy = float(max(-KECEPATAN_KOREKSI_MAX, min(KECEPATAN_KOREKSI_MAX, offset_x * KP_LATERAL_TARGET)))
         vx = float(max(-KECEPATAN_KOREKSI_MAX, min(KECEPATAN_KOREKSI_MAX, -offset_y * KP_LATERAL_TARGET)))
-        
+
         kirim_gerak_hold_alt(conn, telem, vx, vy, target_alt)
-        
-        if time.time() - t0 > 25.0: 
+
+        if time.time() - t0 > 25.0:
             print("[MISI] Timeout centering bawah, mendarat di posisi terakhir.")
             break
-            
+
         time.sleep(LOOP_DT)
-        
+
     landing_closed_loop(conn, telem)
 
 
@@ -561,7 +561,7 @@ def main():
 
         monitor.set_tahap("Takeoff 1m")
         takeoff_closed_loop(conn, telem, TARGET_ALTITUDE)
-        alt_target = TARGET_ALTITUDE   
+        alt_target = TARGET_ALTITUDE
 
         monitor.set_tahap("CP1: Cari ArUco")
         hover_cari_aruco(conn, telem, kamera_bawah, "CP1", alt_target)
@@ -594,7 +594,7 @@ def main():
         reposisi_tengah_aruco_dan_utara(conn, telem, kamera_bawah, alt_target)
 
         # ---------------- FASE AKHIR PENDARATAN BIRU (LINEAR) ----------------
-        
+
         monitor.set_tahap("Maju 30m")
         maju_closed_loop_dengan_koreksi(conn, telem, kamera_depan, kamera_bawah, 30.0, alt_target, cek_merah=False)
 
